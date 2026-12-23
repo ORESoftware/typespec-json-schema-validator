@@ -1,7 +1,7 @@
 {
   "schema": "tjsv-typespec-runtime-provenance/v1",
-  "advisory": "GHSA-2q42-4q24-7rgv",
-  "npm_advisory_id": "npm:1193788",
+  "advisory": "GHSA-25mm-r35j-6hgm",
+  "npm_advisory_id": "npm:1251052",
   "status": "patched_release_pinned_pending_consumer_verification",
   "audit_policy": {
     "production_high_critical_exceptions": 0,
@@ -10,31 +10,40 @@
   "packages": [
     {
       "name": "@typespec/compiler",
-      "version": "1.17.0",
-      "resolved": "https://registry.npmjs.org/@typespec/compiler/-/compiler-1.17.0.tgz",
-      "integrity": "sha512-Prj9o2bjoWNS9wJ6sUk532jGm8h2AtpQ/lCFH6dhcywiP7UTj9cJtNlDAHptAS9Irh3YJM2g5D4/7S/u/vcG8Q=="
+      "version": "1.19.0",
+      "resolved": "https://registry.npmjs.org/@typespec/compiler/-/compiler-1.19.0.tgz",
+      "integrity": "sha512-kO8maPI28uG0pCU5mNK0aC5YOCn3VE7rUl00neR2zW7FpJjLzY+kBfy88Z6Lop/CQs57DOrGXKla1TIoyfoq3w=="
     },
     {
       "name": "@typespec/json-schema",
-      "version": "1.17.0",
-      "resolved": "https://registry.npmjs.org/@typespec/json-schema/-/json-schema-1.17.0.tgz",
-      "integrity": "sha512-sqetPUc6mat4e5eD53lCRyIMM1FgcSjAcS94bg1/p8u9m/G1k61ebuiHLIAdXhCr1wmYHy425m0Q6kYR5oPo1A=="
+      "version": "1.19.0",
+      "resolved": "https://registry.npmjs.org/@typespec/json-schema/-/json-schema-1.19.0.tgz",
+      "integrity": "sha512-yLDev9VdbDoWyOynEc+JfzP3lcSVErlSSRm47cY3DRslypGmzdcLCI7I0l1BC/gRB41KEmJJkpcNwCrJC/YuIw=="
     },
     {
       "name": "@typespec/asset-emitter",
       "version": "0.79.3",
       "resolved": "https://registry.npmjs.org/@typespec/asset-emitter/-/asset-emitter-0.79.3.tgz",
       "integrity": "sha512-mqEcgz4wSLe+Y8epvOTJnoOar/ePLSA/xirIaCSPVUvdbZo+fKvPfnKNiPvwtSuhEYlDPewva3PLTPtOTe6GXA=="
+    },
+    {
+      "name": "tar",
+      "version": "8.1.12",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.1.12.tgz",
+      "integrity": "sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w=="
     }
   ],
   "upstream_fix": {
-    "repository": "microsoft/typespec",
-    "pull_request": 11777,
-    "merge_commit": "e0f67bdf3c5a0875dfa98b475648af37caac71a6",
-    "release_status": "released_1.17.0"
+    "repository": "isaacs/node-tar",
+    "pull_request": 12694,
+    "merge_commit": "045d182e090c84866e656f39f722621c3d9ac366",
+    "backport_pull_request": 12766,
+    "backport_merge_commit": "be3940637946a991b3b5e3bde143e0ab2f0be527",
+    "release_status": "released_1.19.0"
   },
   "compensating_controls": [
-    "Patched compiler and JSON Schema emitter are exact-pinned to TypeSpec 1.17.0 and npm lockfile registry integrity; no npm:1193788 waiver remains.",
+    "TypeSpec compiler and JSON Schema emitter are exact-pinned to 1.19.0 with npm lockfile registry integrity; the tar advisory GHSA-25mm-r35j-6hgm is resolved by an overrides pin unifying the production tree on tar 8.1.12.",
+    "The overrides pin is guarded by test/unit/tar-audit-pin.test.mjs: downgrade, removal, vulnerable nested copy, and altered tarball location or digest all fail the suite.",
     "src/emitter.mjs still rejects unsafe TypeSpec-origin output identifiers before compiler invocation; this is defense-in-depth, not a substitute for an upstream patch.",
     "Run npm audit, compiler emitter fixture tests and independent downstream consumers on the exact PR head before promotion."
   ]
