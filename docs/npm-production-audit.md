@@ -18,21 +18,24 @@ Every production-installed vulnerable path is classified `conservatively-reachab
 
 The receipt schema is `tjsv-npm-production-audit-receipt/v1`. It records npm/registry identity, production-only audit arguments, package and lockfile digests, audit-document digest, advisory/package path evidence, exact applied exceptions, and every unwaived high/critical path. CI retains the receipt even when the gate fails.
 
-## Patched TypeSpec advisory: GHSA-2q42-4q24-7rgv
+## Patched TypeSpec advisory: GHSA-25mm-r35j-6hgm
 
-The 2026-09-09 production advisory audit reported high severity npm advisory
-`npm:1193788` for `@typespec/compiler` and affected downstream package paths.
-The prior compiler 1.16.0 integration carried a narrowly scoped, time-limited
-exception that expired **2026-10-14T04:00:00Z**. It was not an upstream patch
-and is no longer an acceptable remediation.
+The 2026-12-22 production advisory audit reported high severity npm advisory
+`npm:1251052` (tar extraction paths) for `@typespec/compiler` and affected
+downstream package paths. The prior 1.17.0 integration's advisory
+(`npm:1193788`, exception expired 2026-10-14T04:00:00Z) is history; neither
+was an upstream patch and neither is an acceptable remediation.
 
-TypeSpec **1.17.0** (released 2026-10-07) incorporates upstream filesystem
-containment hardening from the TypeSpec project. TJSV's security update pins
-`@typespec/compiler` and `@typespec/json-schema` to exact `1.17.0`, and
-transitive `@typespec/asset-emitter` to its registry-resolved compatible
-version via `package-lock.json`. `security/npm-audit-exceptions.json` now has
-**zero** exceptions. `security/typespec-runtime-provenance.json` binds all
-three versions, resolved package URLs and npm integrity digests.
+The tar fix shipped upstream in `isaacs/node-tar` (PR #12694, backport
+#12766) and is released in TypeSpec **1.19.0**. TJSV's security update pins
+`@typespec/compiler` and `@typespec/json-schema` to exact `1.19.0`, keeps
+transitive `@typespec/asset-emitter` at the registry-resolved version its
+peer range requires (`0.79.3`, exactly what `@typespec/json-schema@1.19.0`
+declares) via `package-lock.json`, and adds an `overrides` pin unifying the
+production tree on `tar@8.1.12`, the version carrying the fix.
+`security/npm-audit-exceptions.json` stays at **zero** exceptions.
+`security/typespec-runtime-provenance.json` binds all four versions, resolved
+package URLs and npm integrity digests, plus the upstream fix evidence.
 
 The production action still runs `npm audit` **before** installing dependencies
 or compiling TypeSpec, and refuses an unwaived high/critical finding.

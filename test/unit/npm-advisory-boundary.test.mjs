@@ -9,7 +9,7 @@ async function read(path) {
   return readFile(resolve(root, path), 'utf8');
 }
 
-test('patched GHSA-2q42-4q24-7rgv TypeSpec pin has zero waivers and defense-in-depth emitter controls', async () => {
+test('patched GHSA-25mm-r35j-6hgm TypeSpec pin has zero waivers and defense-in-depth emitter controls', async () => {
   const [packageText, lockText, emitterText, inventoryText, exceptionText] = await Promise.all([
     read('package.json'),
     read('package-lock.json'),
@@ -32,10 +32,10 @@ test('patched GHSA-2q42-4q24-7rgv TypeSpec pin has zero waivers and defense-in-d
   assert.match(emitterText, /basename\(bundleId\) !== bundleId/u);
   assert.match(inventoryText, /unsafe-escaped-identifier-path-separator/u);
   assert.deepEqual(exceptionLedger.exceptions, [], 'expired waivers must not survive the patched compiler');
-  assert.equal(packageJson.dependencies['@typespec/compiler'], '1.17.0');
-  assert.equal(packageJson.dependencies['@typespec/json-schema'], '1.17.0');
-  assert.equal(lock.packages['node_modules/@typespec/compiler'].version, '1.17.0');
-  assert.equal(lock.packages['node_modules/@typespec/json-schema'].version, '1.17.0');
+  assert.equal(packageJson.dependencies['@typespec/compiler'], '1.19.0');
+  assert.equal(packageJson.dependencies['@typespec/json-schema'], '1.19.0');
+  assert.equal(lock.packages['node_modules/@typespec/compiler'].version, '1.19.0');
+  assert.equal(lock.packages['node_modules/@typespec/json-schema'].version, '1.19.0');
   assert.equal(lock.version, packageJson.version);
   assert.equal(lock.packages[''].version, packageJson.version);
 });

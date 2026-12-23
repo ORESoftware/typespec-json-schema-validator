@@ -17,17 +17,22 @@ test('TypeSpec remediation provenance matches the immutable production lockfile'
   ]);
 
   assert.equal(provenance.schema, 'tjsv-typespec-runtime-provenance/v1');
-  assert.equal(provenance.advisory, 'GHSA-2q42-4q24-7rgv');
-  assert.equal(provenance.npm_advisory_id, 'npm:1193788');
+  assert.equal(provenance.advisory, 'GHSA-25mm-r35j-6hgm');
+  assert.equal(provenance.npm_advisory_id, 'npm:1251052');
   assert.equal(provenance.status, 'patched_release_pinned_pending_consumer_verification');
   assert.equal(provenance.audit_policy.production_high_critical_exceptions, 0);
   assert.equal(provenance.audit_policy.lockfile_required, true);
   assert.equal(exceptions.exceptions.length, 0);
   assert.deepEqual(exceptions.exceptions, [], 'patched release must not carry the expired advisory waiver');
-  assert.equal(provenance.upstream_fix.pull_request, 11777);
+  assert.equal(provenance.upstream_fix.pull_request, 12694);
   assert.equal(
     provenance.upstream_fix.merge_commit,
-    'e0f67bdf3c5a0875dfa98b475648af37caac71a6',
+    '045d182e090c84866e656f39f722621c3d9ac366',
+  );
+  assert.equal(provenance.upstream_fix.backport_pull_request, 12766);
+  assert.equal(
+    provenance.upstream_fix.backport_merge_commit,
+    'be3940637946a991b3b5e3bde143e0ab2f0be527',
   );
 
   const names = new Set();
@@ -45,20 +50,22 @@ test('TypeSpec remediation provenance matches the immutable production lockfile'
 
   assert.deepEqual(
     [...names].sort(),
-    ['@typespec/asset-emitter', '@typespec/compiler', '@typespec/json-schema'].sort(),
+    ['@typespec/asset-emitter', '@typespec/compiler', '@typespec/json-schema', 'tar'].sort(),
   );
-  assert.equal(packageJson.dependencies['@typespec/compiler'], '1.17.0');
-  assert.equal(packageJson.dependencies['@typespec/json-schema'], '1.17.0');
+  assert.equal(packageJson.dependencies['@typespec/compiler'], '1.19.0');
+  assert.equal(packageJson.dependencies['@typespec/json-schema'], '1.19.0');
+  assert.equal(packageJson.overrides.tar, '8.1.12');
+  assert.equal(packageJson.overrides.undici, '6.29.1');
   assert.equal(lockfile.lockfileVersion, 3);
   assert.equal(packageJson.version, lockfile.version, 'npm project version must match lock root');
   assert.equal(packageJson.version, lockfile.packages[''].version, 'root package lock identity drift');
   assert.equal(packageJson.engines.node, '>=22.18.0');
-  assert.equal(provenance.upstream_fix.release_status, 'released_1.17.0');
-  assert.equal(lockfile.packages[''].dependencies['@typespec/compiler'], '1.17.0');
-  assert.equal(lockfile.packages[''].dependencies['@typespec/json-schema'], '1.17.0');
+  assert.equal(provenance.upstream_fix.release_status, 'released_1.19.0');
+  assert.equal(lockfile.packages[''].dependencies['@typespec/compiler'], '1.19.0');
+  assert.equal(lockfile.packages[''].dependencies['@typespec/json-schema'], '1.19.0');
   for (const version of ['@typespec/compiler', '@typespec/json-schema']) {
     const locked = lockfile.packages[`node_modules/${version}`];
-    assert.equal(locked.version, '1.17.0');
+    assert.equal(locked.version, '1.19.0');
     assert.match(locked.integrity, /^sha512-[A-Za-z0-9+/]+={0,2}$/);
   }
 });
