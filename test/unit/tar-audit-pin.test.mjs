@@ -25,7 +25,7 @@ function assertPatchedTarClosure(packageJson, packageLock) {
     assert.equal(dependency.integrity, EXPECTED_INTEGRITY,
       `${path}: integrity must equal the registry-published, reviewed SHA-512 digest`);
   }
-  assert.equal(packageLock.packages['node_modules/node-gyp']?.dependencies?.tar, '^7.5.4',
+  assert.equal(packageLock.packages['node_modules/node-gyp']?.dependencies?.tar, '^8.0.2',
     'review the transitive dependency authority again if node-gyp changes');
 }
 
