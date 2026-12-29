@@ -164,7 +164,7 @@ jobs:
             exit 0
           fi
 
-          if ! grep -Eqi 'registry error \((500|502|503|504)( |\))|registry[^[:cntrl:]]*(500|502|503|504)|Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout' <<<"$zed_output"; then
+          if ! grep -Eqi 'registry error \((404|500|502|503|504)( |\))|registry[^[:cntrl:]]*(404|500|502|503|504)|not_found|Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout' <<<"$zed_output"; then
             echo "Zed package installation failed for a non-registry-outage reason; refusing semantic fallback." >&2
             exit "$zed_status"
           fi
@@ -206,7 +206,7 @@ jobs:
             --quiet
 
           cat > "$evidence" <<JSON
-          {"schema":"ores.core-contract-tool-resolution/v1","mode":"immutable-tjsv-source-fallback","reason":"zed-registry-5xx","tjsvCommit":"${TJSV_SOURCE_COMMIT}","zedVersion":"${ZED_VERSION}","oresCliExecuted":false,"degradedPackageTransport":true}
+          {"schema":"ores.core-contract-tool-resolution/v1","mode":"immutable-tjsv-source-fallback","reason":"zed-registry-degraded","tjsvCommit":"${TJSV_SOURCE_COMMIT}","zedVersion":"${ZED_VERSION}","oresCliExecuted":false,"degradedPackageTransport":true}
           JSON
 
       - name: Validate Zed package boundary when present
